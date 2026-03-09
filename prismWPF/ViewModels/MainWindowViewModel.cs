@@ -15,7 +15,11 @@ namespace prismWPF.ViewModels
         private readonly IImageProcessor _processor;
 
         private bool _isImageProcessed;
-        public bool IsImageProcessed { get => _isImageProcessed; set => SetProperty(ref _isImageProcessed, value); }
+        public bool IsImageProcessed
+        {
+            get => _isImageProcessed;
+            set => SetProperty(ref _isImageProcessed, value);
+        }
 
         public BitmapSource Original => _processor.OriginalImage;
         public BitmapSource Red => _processor.RedImage;
@@ -37,10 +41,10 @@ namespace prismWPF.ViewModels
                 RaisePropertyChanged(nameof(Blue));
             };
 
-            LoadImageCommand = new DelegateCommand(LoadImage);
+            LoadImageCommand = new DelegateCommand(OnLoadImage);
         }
 
-        private void LoadImage()
+        private void OnLoadImage()
         {
             var img = _loader.LoadImage();
             if (img != null)
